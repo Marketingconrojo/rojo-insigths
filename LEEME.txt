@@ -1,0 +1,26 @@
+ROJO INSIGTHS — PILOTO DE INTEGRACIONES v1.2
+Identidad visual: azul oscuro #231644 y lila #B39DFF.
+
+Incluye la aplicación anterior y un servidor Python 3.10+ (sin librerías externas) para recibir mensajes de texto de WhatsApp e Instagram mediante webhooks firmados de Meta, almacenar en SQLite y sincronizar la interfaz cada cinco segundos mientras está abierta.
+
+PRUEBA LOCAL (solo datos ficticios)
+1. Descomprime el ZIP. Abre una terminal en esa carpeta.
+2. Ejecuta python test_live.py (prueba local con eventos simulados, sin Meta).
+3. Define las variables de entorno antes de ejecutar python server.py.
+   En PowerShell, por ejemplo:
+   $env:META_APP_SECRET='secreto-local-de-prueba'
+   $env:META_VERIFY_TOKEN='token-local-de-prueba'
+   $env:INSIGHT_PASSWORD='contraseña-local-de-prueba-larga'
+   $env:WA_PHONE_IDS='123'
+   $env:IG_ACCOUNT_IDS='456'
+   python server.py
+4. Abre http://127.0.0.1:8000 en el navegador. Usuario admin, contraseña configurada. Ve a Conexión en vivo. No llegan mensajes reales sin configuración externa.
+
+CONFIGURACIÓN DE PILOTO META
+- Crear aplicación empresarial en https://developers.facebook.com/ y habilitar productos y permisos correspondientes. Obtener App Secret, generar token de verificación aleatorio y configurar los IDs autorizados de números WhatsApp y cuentas profesionales Instagram (listas separadas por comas).
+- Alojar el servidor detrás de un proxy HTTPS con autenticación, límites de solicitudes y acceso restringido al panel; ruta pública exclusivamente /webhooks/meta. Configurar callback HTTPS con esa ruta y el token. No publicar la base de datos ni credenciales. El servidor HTTP incluido es de desarrollo, no de producción. No uses conversaciones reales hasta revisión de seguridad y privacidad.
+- Suscribir mensajes de WhatsApp, smb_message_echoes donde la modalidad Coexistence y permisos lo permitan, y mensajes de Instagram. El receptor reconoce textos de entrada y ecos de salida compatibles; no todos los proveedores entregan ambos sentidos. Respuestas enviadas vía otras API requieren integración adicional. Los eventos de audio, multimedia, historial, estados y ediciones se omiten.
+- Probar mensajes entrantes y salientes de una cuenta de prueba y verificar cobertura antes de usar resultados. Activar sincronización en el panel. El servidor almacena los textos incluso con el panel cerrado, mientras esté ejecutándose. El análisis heurístico se recalcula en el navegador abierto, no en un worker del servidor. No hay alertas externas.
+- Para detener recepción, desuscribir webhook en Meta y quitar los IDs; para borrar los datos del piloto, detener el servidor y eliminar de forma segura la base privada (y sus copias). Los cambios manuales de resultado siguen siendo temporales en el navegador.
+
+LIMITACIONES: una organización por instancia, Basic Auth de desarrollo, SQLite sin cifrado de aplicación, sin OAuth/Embedded Signup implementado, sin transcripción, sin IA generativa, sin gestión de usuarios, sin facturación, sin revisión de Meta completada. No es un SaaS listo para clientes. Se requieren HTTPS, almacenamiento seguro, retención, consentimiento/base jurídica, controles de acceso, auditoría, pruebas con proveedores y revisión de políticas. Los contactos se agrupan por canal, cuenta y peer; no se deduplican entre canales. Los diagnósticos son señales y pueden ser incorrectos si faltan mensajes. No se envían mensajes.

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: rojo-insigths-piloto
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: sh start.sh
+    healthCheckPath: /healthz
+    disk:
+      name: piloto-data
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 1
+    envVars:
+      - key: INSIGHT_DB
+        value: /opt/render/project/src/storage/messages.sqlite
+      - key: INSIGHT_USER
+        value: admin
+      - key: INSIGHT_PASSWORD
+        generateValue: true
+      - key: META_VERIFY_TOKEN
+        generateValue: true
+      - key: META_APP_SECRET
+        sync: false
+      - key: WA_PHONE_IDS
+        sync: false
+      - key: IG_ACCOUNT_IDS
+        sync: false

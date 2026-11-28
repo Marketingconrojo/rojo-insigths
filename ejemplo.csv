@@ -1,0 +1,7 @@
+conversation_id,channel,sender,role,timestamp,message,status,value
+DEMO-1,WhatsApp,Cliente,customer,2026-01-10T10:00:00-05:00,Cuanto cuesta?,open,350
+DEMO-1,WhatsApp,Asesor,agent,2026-01-10T10:45:00-05:00,El precio es $350.,open,350
+DEMO-1,WhatsApp,Cliente,customer,2026-01-10T10:46:00-05:00,Voy a pensarlo.,open,350
+DEMO-1,WhatsApp,Asesor,agent,2026-01-10T10:47:00-05:00,Quedamos atentos.,open,350
+DEMO-2,Instagram,Cliente,customer,2026-01-11T09:00:00-05:00,Cuanto cuesta?,open,850
+DEMO-2,Instagram,Asesor,agent,2026-01-11T09:05:00-05:00,Completa este formulario.,open,850
